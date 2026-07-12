@@ -10,7 +10,7 @@
 | 3 | Domain + Data skeleton (app config / design bridge port) | `figma-012-task-layers` / `task/layers` | done |
 | 4 | Presentation home surface + unit tests on domain | `figma-012-task-home` / `task/home` | done |
 | 5 | Wire Figma-read notes / theme seed from observed design | `figma-012-task-figma-bridge` / `task/figma-bridge` | done |
-| 6 | Final polish: analyze/test green, PROGRESS | main | in progress |
+| 6 | Final polish: analyze/test green, PROGRESS | main | done |
 
 ## Layer ownership
 
