@@ -2,7 +2,7 @@
 
 ## Current
 
-Scaffold complete on `master`: Material 3 shell, go_router, Pres/Domain/Data, Figma token bridge.
+Scaffold **complete** on `master`: Material 3 shell, go_router, Pres/Domain/Data, Figma token bridge. `flutter analyze` clean; `flutter test` 15 passed; Chrome `flutter run` launched successfully.
 
 ## Log
 
