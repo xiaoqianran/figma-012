@@ -11,6 +11,8 @@
 - Read-only by default. Writes to the document are out of agent scope for this project.
 - nodeIds in API use colon form (`56:6`); Figma URLs often use hyphens — convert before calls.
 - If MCP is disconnected mid-task: stop inventing design values; use Material 3 seed + note here.
+- **2026-07-13 observation:** file open (Cryptolly kit); `get_variable_defs` returned empty collections — brand comes from **paint styles** (`Brand/Royalblue`), frozen into `lib/data/figma/figma_token_catalog.dart`.
+- Windows worktree remove may hit "Permission denied" while another process holds the folder; retry or close IDE handles before `git worktree remove`.
 
 ## Flutter / git
 
