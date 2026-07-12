@@ -1,42 +1,64 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-/// App-wide Material 3 themes.
-///
-/// Seed defaults to Cryptolly Brand/Royalblue mid-tone observed via Figma
-/// paint styles (`Brand/Royalblue` ≈ #246CF9). Full token mapping lives in
-/// data layer later; presentation only consumes [ThemeData].
+import 'cryptolly_colors.dart';
+
+/// App-wide themes aligned with Cryptolly Landing (dark-first).
 abstract final class AppTheme {
-  /// Cryptolly Brand/Royalblue (observed gradient mid stop ≈ r0.14 g0.42 b0.98).
-  static const Color brandSeed = Color(0xFF246CF9);
+  static const Color brandSeed = CryptollyColors.brandRoyalblue;
 
   static ThemeData light({Color seedColor = brandSeed}) {
-    final colorScheme = ColorScheme.fromSeed(
+    return _build(
       seedColor: seedColor,
       brightness: Brightness.light,
-    );
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: colorScheme,
-      appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
-        elevation: 0,
-        centerTitle: false,
-      ),
+      surface: CryptollyColors.grey0,
+      onSurface: CryptollyColors.darkerGrey,
     );
   }
 
   static ThemeData dark({Color seedColor = brandSeed}) {
-    final colorScheme = ColorScheme.fromSeed(
+    return _build(
       seedColor: seedColor,
       brightness: Brightness.dark,
+      surface: CryptollyColors.darkerGrey,
+      onSurface: CryptollyColors.grey0,
     );
+  }
+
+  static ThemeData _build({
+    required Color seedColor,
+    required Brightness brightness,
+    required Color surface,
+    required Color onSurface,
+  }) {
+    final baseScheme = ColorScheme.fromSeed(
+      seedColor: seedColor,
+      brightness: brightness,
+    );
+    final colorScheme = baseScheme.copyWith(
+      primary: CryptollyColors.brandRoyalblue,
+      secondary: CryptollyColors.accentGreen,
+      surface: surface,
+      onSurface: onSurface,
+      onPrimary: CryptollyColors.grey0,
+    );
+
+    final textTheme = GoogleFonts.interTextTheme(
+      ThemeData(brightness: brightness).textTheme,
+    ).apply(
+      bodyColor: onSurface,
+      displayColor: onSurface,
+    );
+
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       colorScheme: colorScheme,
+      scaffoldBackgroundColor: surface,
+      textTheme: textTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: colorScheme.surface,
-        foregroundColor: colorScheme.onSurface,
+        backgroundColor: Colors.transparent,
+        foregroundColor: onSurface,
         elevation: 0,
         centerTitle: false,
       ),

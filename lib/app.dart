@@ -50,10 +50,10 @@ class _Figma012AppState extends State<Figma012App> {
     final seed = Color(_homeController.config.seedColorArgb);
 
     return MaterialApp.router(
-      title: _homeController.config.appTitle,
-      theme: AppTheme.light(seedColor: seed),
+      title: 'Cryptolly',
+      theme: AppTheme.dark(seedColor: seed),
       darkTheme: AppTheme.dark(seedColor: seed),
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
       routerConfig: _router,
     );
   }
